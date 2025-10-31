@@ -1,0 +1,204 @@
+# Claude + Ollama Fusion System Configuration
+# Model and system settings configuration
+
+# Ollama Configuration
+ollama:
+  # Role: Primary Code Generation Engine
+  role: "code_generation"
+
+  api_url: "http://localhost:11434/api/chat"
+  timeout: 300  # seconds
+  max_retries: 3
+  retry_delay: 2  # seconds
+
+  # Code generation settings
+  code_generation:
+    primary_model: "qwen3-coder:30b"
+    temperature: 0.1
+    max_tokens: 8192
+    enabled: true
+
+# Available Models Configuration
+models:
+  default: "qwen3-coder:30b"
+
+  # Code Generation Models
+  coding:
+    qwen_coder:
+      name: "qwen3-coder:30b"
+      description: "Qwen 3 Coder 30B - Latest specialized code generation model"
+      strengths: ["python", "javascript", "java", "cpp", "html", "css", "web-development", "algorithms"]
+      temperature: 0.1
+      max_tokens: 8192
+
+    deepseek_coder:
+      name: "deepseek-coder:33b"
+      description: "DeepSeek Coder 33B - Advanced code generation"
+      strengths: ["python", "web", "data-science", "algorithms"]
+      temperature: 0.2
+      max_tokens: 4096
+
+  # General Purpose Models
+  general:
+    qwen_general:
+      name: "qwen2.5:32b"
+      description: "Qwen 2.5 32B - General purpose tasks"
+      strengths: ["reasoning", "analysis", "writing", "planning"]
+      temperature: 0.7
+      max_tokens: 4096
+
+    llama_general:
+      name: "llama3.1:70b"
+      description: "Llama 3.1 70B - Large language model"
+      strengths: ["reasoning", "analysis", "complex-tasks"]
+      temperature: 0.6
+      max_tokens: 8192
+
+  # Specialized Models
+  specialized:
+    math:
+      name: "qwen2.5-math:72b"
+      description: "Qwen 2.5 Math 72B - Mathematical reasoning"
+      strengths: ["mathematics", "physics", "statistics", "logic"]
+      temperature: 0.1
+      max_tokens: 4096
+
+# Task Type to Model Mapping
+task_routing:
+  code_generation:
+    primary_model: "qwen3-coder:30b"
+    fallback_models: ["qwen2.5-coder:32b", "deepseek-coder:33b", "llama3.1:70b"]
+    temperature: 0.1
+    max_tokens: 8192
+
+  code_review:
+    primary_model: "qwen2.5-coder:32b"
+    fallback_models: ["llama3.1:70b"]
+    temperature: 0.2
+    max_tokens: 4096
+
+  debugging:
+    primary_model: "deepseek-coder:33b"
+    fallback_models: ["qwen2.5-coder:32b"]
+    temperature: 0.3
+    max_tokens: 4096
+
+  documentation:
+    primary_model: "qwen2.5:32b"
+    fallback_models: ["llama3.1:70b"]
+    temperature: 0.5
+    max_tokens: 4096
+
+  analysis:
+    primary_model: "llama3.1:70b"
+    fallback_models: ["qwen2.5:32b"]
+    temperature: 0.4
+    max_tokens: 8192
+
+  math_reasoning:
+    primary_model: "qwen2.5-math:72b"
+    fallback_models: ["qwen2.5:32b"]
+    temperature: 0.1
+    max_tokens: 4096
+
+# Claude Integration Settings
+claude:
+  # Role: Analysis and Review Only
+  role: "analysis_and_review"
+
+  # Review and validation settings
+  review:
+    auto_review: true
+    review_threshold: 0.8  # Minimum confidence score to accept results
+    max_review_attempts: 3
+    review_model: "claude-3-sonnet-20240229"
+
+  # Task planning and analysis settings
+  planning:
+    auto_decompose: true
+    max_subtasks: 10
+    planning_model: "claude-3-sonnet-20240229"
+    requirements_analysis: true
+    technical_design: true
+
+  # Execution orchestration (Claude does NOT execute code generation)
+  execution:
+    parallel_tasks: 3
+    timeout_per_task: 300
+    retry_on_failure: true
+    code_generation: false  # Claude does NOT generate code
+    code_review: true       # Claude only reviews code
+
+# Quality Control
+quality_control:
+  # Output validation
+  validation:
+    check_syntax: true
+    check_semantics: true
+    check_completeness: true
+    min_response_length: 50
+
+  # Performance metrics
+  metrics:
+    track_execution_time: true
+    track_token_usage: true
+    track_success_rate: true
+    track_quality_scores: true
+
+# System Configuration
+system:
+  # File paths
+  paths:
+    output_dir: "./outputs"
+    logs_dir: "./logs"
+    temp_dir: "./temp"
+    cache_dir: "./cache"
+
+  # Resource limits
+  limits:
+    max_concurrent_tasks: 5
+    max_file_size_mb: 100
+    max_prompt_length: 10000
+    max_response_length: 32000
+
+  # Security
+  security:
+    sanitize_inputs: true
+    validate_outputs: true
+    rate_limit_per_minute: 60
+    allowed_file_types: [".txt", ".py", ".js", ".md", ".json", ".yaml"]
+
+# Monitoring and Logging
+monitoring:
+  # Metrics collection
+  metrics:
+    enabled: true
+    collection_interval: 60  # seconds
+    retention_days: 30
+
+  # Logging configuration
+  logging:
+    level: "INFO"
+    format: "json"
+    file_rotation: "daily"
+    max_log_files: 30
+
+  # Health checks
+  health_checks:
+    ollama_ping_interval: 30  # seconds
+    disk_space_threshold: 0.9  # 90%
+    memory_threshold: 0.8  # 80%
+
+# Development Settings
+development:
+  debug_mode: false
+  mock_ollama: false
+  save_intermediate_results: true
+  enable_profiling: false
+
+# Production Settings
+production:
+  auto_scaling: false
+  load_balancing: false
+  backup_enabled: true
+  monitoring_alerts: true

@@ -1,0 +1,149 @@
+下面是一个基于您要求的完整网页版贪吃蛇游戏的HTML文件。这个文件包含了HTML5结构、响应式CSS样式（使用Grid和Flexbox布局）、基本页面布局、深色主题霓虹风格设计以及移动端适配。
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --neon-color: #2ecc71;
+            --background-gradient: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: var(--background-gradient);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 2rem;
+        }
+
+        header {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--neon-color);
+            text-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color), 0 0 15px var(--neon-color);
+        }
+
+        .game-board {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        canvas {
+            border: 2px solid var(--secondary-color);
+            background-color: black;
+        }
+
+        .controls, .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background-color: var(--secondary-color);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        button:hover {
+            background-color: var(--neon-color);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header {
+                font-size: 1.5rem;
+            }
+
+            .controls, .scoreboard {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>贪吃蛇游戏</header>
+    <div class="game-board">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+    </div>
+    <div class="scoreboard">
+        <span>分数: <span id="score">0</span></span>
+        <button onclick="startGame()">开始游戏</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let score = 0;
+    document.getElementById('score').innerText = score;
+
+    function startGame() {
+        // 初始化游戏逻辑
+        console.log("游戏开始");
+        // 这里可以添加贪吃蛇游戏的具体实现代码
+    }
+
+    // 基础的键盘控制事件监听器示例
+    window.addEventListener('keydown', (e) => {
+        switch(e.key) {
+            case 'ArrowUp':
+                console.log('向上');
+                break;
+            case 'ArrowDown':
+                console.log('向下');
+                break;
+            case 'ArrowLeft':
+                console.log('向左');
+                break;
+            case 'ArrowRight':
+                console.log('向右');
+                break;
+        }
+    });
+</script>
+</body>
+</html>
+```
+
+这个文件提供了一个基本的贪吃蛇游戏框架，包括了HTML结构、CSS样式和JavaScript的基本事件监听器。您可以在此基础上进一步开发和完善游戏逻辑。

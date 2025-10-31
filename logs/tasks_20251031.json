@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "dda8d9c7_20251031_125339",
+    "status": "running",
+    "model": "qwen2.5-coder:32b",
+    "created_at": "2025-10-31 12:53:39.586740",
+    "started_at": "2025-10-31 12:53:39.587981",
+    "completed_at": null,
+    "execution_time": null,
+    "file_path": null,
+    "response": null,
+    "error": null,
+    "prompt_length": 317,
+    "response_length": null,
+    "tags": [
+      "snake",
+      "game",
+      "web",
+      "2"
+    ]
+  },
+  {
+    "task_id": "dda8d9c7_20251031_125339",
+    "status": "completed",
+    "model": "qwen2.5-coder:32b",
+    "created_at": "2025-10-31 12:53:39.586740",
+    "started_at": "2025-10-31 12:53:39.587981",
+    "completed_at": "2025-10-31 12:54:40.304446",
+    "execution_time": 60.71199321746826,
+    "file_path": "./outputs/task_dda8d9c7_20251031_125339_20251031_125440.txt",
+    "response": "\u4e0b\u9762\u662f\u4e00\u4e2a\u57fa\u4e8e\u60a8\u8981\u6c42\u7684\u5b8c\u6574\u7f51\u9875\u7248\u8d2a\u5403\u86c7\u6e38\u620f\u7684HTML\u6587\u4ef6\u3002\u8fd9\u4e2a\u6587\u4ef6\u5305\u542b\u4e86HTML5\u7ed3\u6784\u3001\u54cd\u5e94\u5f0fCSS\u6837\u5f0f\uff08\u4f7f\u7528Grid\u548cFlexbox\u5e03\u5c40\uff09\u3001\u57fa\u672c\u9875\u9762\u5e03\u5c40\u3001\u6df1\u8272\u4e3b\u9898\u9713\u8679\u98ce\u683c\u8bbe\u8ba1\u4ee5\u53ca\u79fb\u52a8\u7aef\u9002\u914d\u3002\n\n```html\n<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>\u8d2a\u5403\u86c7\u6e38\u620f</title>\n    <style>\n        :root {\n            --primary-color: #2c3e50;\n            --secondary-color: #3498db;\n            --neon-color: #2ecc71;\n            --background-gradient: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);\n        }\n\n        body {\n            margin: 0;\n            font-family: 'Arial', sans-serif;\n            background: var(--background-gradient);\n            color: white;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n        }\n\n        .container {\n            width: 90%;\n            max-width: 600px;\n            margin: auto;\n            padding: 2rem;\n            background-color: rgba(0, 0, 0, 0.8);\n            border-radius: 15px;\n            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);\n            display: grid;\n            grid-template-rows: auto 1fr auto;\n            gap: 2rem;\n        }\n\n        header {\n            text-align: center;\n            font-size: 2rem;\n            color: var(--neon-color);\n            text-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color), 0 0 15px var(--neon-color);\n        }\n\n        .game-board {\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            position: relative;\n        }\n\n        canvas {\n            border: 2px solid var(--secondary-color);\n            background-color: black;\n        }\n\n        .controls, .scoreboard {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            font-size: 1.5rem;\n        }\n\n        button {\n            padding: 0.75rem 1.5rem;\n            border: none;\n            background-color: var(--secondary-color);\n            color: white;\n            cursor: pointer;\n            transition: all 0.3s ease;\n            border-radius: 8px;\n        }\n\n        button:hover {\n            background-color: var(--neon-color);\n        }\n\n        @media (max-width: 600px) {\n            .container {\n                padding: 1rem;\n            }\n            \n            header {\n                font-size: 1.5rem;\n            }\n\n            .controls, .scoreboard {\n                flex-direction: column;\n                gap: 1rem;\n            }\n\n            button {\n                width: 100%;\n            }\n        }\n    </style>\n</head>\n<body>\n<div class=\"container\">\n    <header>\u8d2a\u5403\u86c7\u6e38\u620f</header>\n    <div class=\"game-board\">\n        <canvas id=\"gameCanvas\" width=\"400\" height=\"400\"></canvas>\n    </div>\n    <div class=\"scoreboard\">\n        <span>\u5206\u6570: <span id=\"score\">0</span></span>\n        <button onclick=\"startGame()\">\u5f00\u59cb\u6e38\u620f</button>\n    </div>\n</div>\n\n<script>\n    const canvas = document.getElementById('gameCanvas');\n    const ctx = canvas.getContext('2d');\n\n    let score = 0;\n    document.getElementById('score').innerText = score;\n\n    function startGame() {\n        // \u521d\u59cb\u5316\u6e38\u620f\u903b\u8f91\n        console.log(\"\u6e38\u620f\u5f00\u59cb\");\n        // \u8fd9\u91cc\u53ef\u4ee5\u6dfb\u52a0\u8d2a\u5403\u86c7\u6e38\u620f\u7684\u5177\u4f53\u5b9e\u73b0\u4ee3\u7801\n    }\n\n    // \u57fa\u7840\u7684\u952e\u76d8\u63a7\u5236\u4e8b\u4ef6\u76d1\u542c\u5668\u793a\u4f8b\n    window.addEventListener('keydown', (e) => {\n        switch(e.key) {\n            case 'ArrowUp':\n                console.log('\u5411\u4e0a');\n                break;\n            case 'ArrowDown':\n                console.log('\u5411\u4e0b');\n                break;\n            case 'ArrowLeft':\n                console.log('\u5411\u5de6');\n                break;\n            case 'ArrowRight':\n                console.log('\u5411\u53f3');\n                break;\n        }\n    });\n</script>\n</body>\n</html>\n```\n\n\u8fd9\u4e2a\u6587\u4ef6\u63d0\u4f9b\u4e86\u4e00\u4e2a\u57fa\u672c\u7684\u8d2a\u5403\u86c7\u6e38\u620f\u6846\u67b6\uff0c\u5305\u62ec\u4e86HTML\u7ed3\u6784\u3001CSS\u6837\u5f0f\u548cJavaScript\u7684\u57fa\u672c\u4e8b\u4ef6\u76d1\u542c\u5668\u3002\u60a8\u53ef\u4ee5\u5728\u6b64\u57fa\u7840\u4e0a\u8fdb\u4e00\u6b65\u5f00\u53d1\u548c\u5b8c\u5584\u6e38\u620f\u903b\u8f91\u3002",
+    "error": null,
+    "prompt_length": 317,
+    "response_length": 3820,
+    "tags": [
+      "snake",
+      "game",
+      "web",
+      "2"
+    ]
+  }
+]
